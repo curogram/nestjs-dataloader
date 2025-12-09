@@ -13,7 +13,7 @@ import DataLoader from 'dataloader';
 import { ObjectId } from 'mongodb';
 import { Types } from 'mongoose';
 
-export class ObjectIdMap<K extends Id, V> implements Omit<Map<K, V>, 'get'> {
+export class ObjectIdMap<K extends Id, V> implements Omit<Map<K, V>, 'get' | 'set'> {
   private map: Map<string, [K, V]>;
 
   constructor(entries: Array<[K, V]> = []) {
@@ -62,7 +62,7 @@ export class ObjectIdMap<K extends Id, V> implements Omit<Map<K, V>, 'get'> {
     new Map(this.map.values()).forEach(callbackfn.bind(thisArg ?? this));
   }
 
-  public [Symbol.iterator](): IterableIterator<[K, V]> {
+  public [Symbol.iterator](): MapIterator<[K, V]> {
     return this.entries();
   }
 
